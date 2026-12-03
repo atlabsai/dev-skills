@@ -1,0 +1,19 @@
+{
+  "name": "react-modern-practices",
+  "version": "1.0.0",
+  "description": "Keeps React code on the patterns of the installed versions and lists everything a React 19, React Router 7-8, Vite 8 or TypeScript 6-7 upgrade touches. A scanner turns each rule on when its version is installed.",
+  "author": {
+    "name": "Atlabs"
+  },
+  "homepage": "https://github.com/atlabsai/dev-skills",
+  "repository": "https://github.com/atlabsai/dev-skills",
+  "keywords": [
+    "react",
+    "react-router",
+    "vite",
+    "typescript",
+    "upgrade",
+    "code-quality"
+  ],
+  "license": "MIT"
+}
