@@ -23,6 +23,12 @@ So the same skill tells Claude to keep writing `forwardRef` on React 18, and to 
 | TypeScript 5 → 7 | `baseUrl`, removed `module` / `moduleResolution` values, `types` default, `dom.iterable`, `module Foo {}`, import `assert`, tools that need the compiler API |
 | Modernize | `forwardRef`, `<Ctx.Provider>`, `<Ctx.Consumer>`, `MutableRefObject`, class components, legacy lifecycles, `import React` for JSX, `.jsx` files |
 
+## What the scanner cannot see
+
+[upgrade-lessons.md](skills/react-modern-practices/references/upgrade-lessons.md) covers the behaviour changes that pass
+lint, types, tests and the build and still break an app: the symptom, the cause, the fix and the test for each, plus
+the order to release in and what to check before and after each release.
+
 ## Run it yourself
 
 ```bash

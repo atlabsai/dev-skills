@@ -1,6 +1,6 @@
 ---
 name: react-modern-practices
-description: Use when writing, reviewing or upgrading React, React Router, Vite or TypeScript code in a frontend, before finishing a frontend change, when planning a React 19 / React Router 7-8 / Vite 8 / TypeScript 6-7 upgrade, or when asked which code still uses old React patterns (forwardRef, Context.Provider, propTypes, defaultProps, class components, react-router-dom).
+description: Use when writing, reviewing or upgrading React, React Router, Vite or TypeScript code in a frontend, before finishing a frontend change, when planning a React 19 / React Router 7-8 / Vite 8 / TypeScript 6-7 upgrade, or when asked which code still uses old React patterns (forwardRef, Context.Provider, propTypes, defaultProps, class components, react-router-dom), or when an app misbehaves after such an upgrade (Maximum update depth exceeded, no loader on navigation, slower first load, "externalized for browser compatibility").
 ---
 
 # React modern practices
@@ -28,6 +28,11 @@ the old ones you are used to. The scanner decides which: every rule turns on whe
 Run it without `--active-only` and without `--files`: the report lists, per upgrade, every file that has to
 change and every behaviour change to test by hand (`severity: behavior`). `--json` gives the same data for
 scripts. `--exclude 'src/legacy/**'` skips paths.
+
+The scanner cannot see runtime and bundler behaviour. **Read [references/upgrade-lessons.md](references/upgrade-lessons.md)
+before you plan, release or debug an upgrade**: it lists what passed lint, types, tests and the build and still broke
+(update-depth errors, frozen navigations, popovers that stay open, a first page split into hundreds of files,
+preview-only crashes), with the fix and the test for each.
 
 ## Quick reference
 
