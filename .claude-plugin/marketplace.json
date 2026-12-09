@@ -33,6 +33,13 @@
       "source": "./plugins/lean-diff",
       "category": "development",
       "license": "MIT"
+    },
+    {
+      "name": "react-modern-practices",
+      "description": "Keeps React code on the patterns of the installed versions, and lists every file and behaviour change a React 19, React Router 7-8, Vite 8 or TypeScript 6-7 upgrade touches. Rules turn on as each version is installed, so Claude never writes ahead of or behind the project.",
+      "source": "./plugins/react-modern-practices",
+      "category": "development",
+      "license": "MIT"
     }
   ]
 }
