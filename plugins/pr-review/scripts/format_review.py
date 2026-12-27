@@ -209,9 +209,14 @@ def title_prefix(finding: dict) -> str:
     }.get(finding.get("validator_verdict") or "", "")
 
 
+def is_unverified(finding: dict) -> bool:
+    """Rests on a fact the validator could not reach: listed, never counted."""
+    return finding.get("validator_verdict") == "unverified"
+
+
 def in_section(finding: dict, severity: str) -> bool:
     """Pre-existing notes are dropped; everything else renders under its severity."""
-    if finding.get("severity") != severity:
+    if finding.get("severity") != severity or is_unverified(finding):
         return False
     return not (
         finding.get("validator_verdict") == "pre_existing" and severity == "note"
@@ -275,6 +280,23 @@ def render_severity_section(
     blocks = [render_finding(f, start + i, repo, branch) for i, f in enumerate(group)]
     section = details(f"## {label} ({len(group)})", "\n\n---\n\n".join(blocks), is_open)
     return section, start + len(group)
+
+
+def render_unverified(findings: list[dict], repo: str, branch: str) -> str:
+    bullets = []
+    for finding in filter(is_unverified, findings):
+        file_path = finding.get("file")
+        ref = (
+            f" ({file_ref(repo, branch, file_path, finding.get('line_start'))})"
+            if file_path
+            else ""
+        )
+        note = finding.get("validator_note")
+        bullets.append(
+            f"- {finding.get('title') or '(untitled finding)'}{ref}"
+            + (f": {note}" if note else "")
+        )
+    return "**Couldn't check these:**\n" + "\n".join(bullets) if bullets else ""
 
 
 def render_contours(impact: dict, repo: str, branch: str) -> str:
@@ -346,7 +368,11 @@ def build_comment(
     title = env["PR_TITLE"]
     failed = [r.strip() for r in env["FAILED_REVIEWERS"].split(",") if r.strip()]
 
-    shown = [f for f in findings if f.get("validator_verdict") != "pre_existing"]
+    shown = [
+        f
+        for f in findings
+        if f.get("validator_verdict") != "pre_existing" and not is_unverified(f)
+    ]
     critical = sum(1 for f in findings if in_section(f, "critical"))
     warning = sum(1 for f in findings if in_section(f, "warning"))
     contour_count = impact.get("contour_count", len(impact.get("contours") or []))
@@ -377,9 +403,12 @@ def build_comment(
         )
         if section:
             sections.append(section)
+    unverified = render_unverified(findings, repo, branch)
+    if unverified:
+        sections.append(unverified)
     # Close the findings block only if there was one; a clean PR would
     # otherwise show two separators back to back.
-    if number > 1:
+    if number > 1 or unverified:
         sections.append("---")
     sections.append(render_contours(impact, repo, branch))
     for block in (

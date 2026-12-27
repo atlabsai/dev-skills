@@ -86,6 +86,17 @@ def test_pre_existing_notes_are_dropped_but_warnings_kept() -> None:
     assert "📌 [Pre-existing] Old warning" in out
 
 
+def test_unverified_findings_are_listed_but_not_counted() -> None:
+    note = "Does any stored row have a null owner?"
+    out = fr.build_comment(
+        [finding(validator_verdict="unverified", validator_note=note)], {}, ENV
+    )
+    assert "**Couldn't check these:**\n- A bug ([`app.py:2`](" in out
+    assert out.count(note) == 1
+    assert "0 findings" in out and "No critical issues or warnings flagged." in out
+    assert "### 1." not in out
+
+
 def test_summary_is_neutral_about_merging() -> None:
     out = fr.build_comment([finding()], {"pr_summary": "Adds a thing"}, ENV)
     assert "Adds a thing. 1 critical issue flagged." in out

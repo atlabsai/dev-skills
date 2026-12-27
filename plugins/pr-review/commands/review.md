@@ -74,7 +74,7 @@ As each returns, write its output verbatim with the Write tool: a reviewer's to 
 
 Launch `pr-review:validator` with:
 
-> Reviewer outputs to validate are the files in `.pr-review/<id>/reviews/`, one per reviewer, named after it. The diff is at `.pr-review/<id>/pr-context/diff.txt`. BASE_DIR (pre-change copies of modified files, for checking behavior-parity findings) is `.pr-review/<id>/pr-context/base`. The working directory is the checked-out PR head. Follow your instructions and return the DISMISSED/MERGED lines followed by the JSON array.
+> Reviewer outputs to validate are the files in `.pr-review/<id>/reviews/`, one per reviewer, named after it. The diff is at `.pr-review/<id>/pr-context/diff.txt`. The PR title and description, which decide what counts as declared, are in `.pr-review/<id>/pr-context/meta.json`. BASE_DIR (pre-change copies of modified files, for checking behavior-parity findings) is `.pr-review/<id>/pr-context/base`. The working directory is the checked-out PR head. Follow your instructions and return the DISMISSED/MERGED lines followed by the JSON array.
 
 Write the JSON array alone to `.pr-review/<id>/validated.json`. Keep its DISMISSED/MERGED lines for Step 4.
 
