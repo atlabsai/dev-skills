@@ -107,4 +107,4 @@ Severity:
 
 - critical: an **undeclared** difference that changes what users get or pay for: content or payload sent to an external model or service, charges, extra or missing generations, data lost or overwritten, or a primary user flow blocked or visibly broken.
 - warning: an **undeclared** difference with a plausible user-visible effect on a secondary flow, specific inputs or an edge state, or a changed default or mapping whose effect you could not fully trace.
-- note: **declared** changes (reported so the before/after is on record), low-impact differences, and the "review incomplete" summary.
+- note: **declared** changes (the validator checks each against the PR description and posts only what is not really declared), low-impact differences, and the "review incomplete" summary.

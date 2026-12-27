@@ -4,7 +4,7 @@ Multi-agent pull request review for Claude Code, run locally with `/pr-review:re
 
 Most AI reviewers read the lines that changed. This pipeline does three more things:
 
-1. **It checks its own findings.** A validator re-reads the code behind every finding before anything reaches you. It throws out false positives, fixes line numbers, lowers severities it can't justify, merges duplicates, checks that the suggested fix is actually correct, and states how confident it is and why.
+1. **It checks its own findings.** A validator re-reads the code behind every finding before anything reaches you. It throws out false positives, fixes line numbers, lowers severities it can't justify, merges duplicates, checks that the suggested fix is actually correct, and states how confident it is and why. Changes the PR description already declares are dropped, and anything it couldn't check is listed separately.
 2. **It maps what the change can break.** An impact analyst traces the callers of everything the diff touches and names the existing user flows at risk: the *integration contours*. From those it builds a manual test checklist, with the flows most likely to regress listed first.
 3. **It compares the old code with the new.** For code that existed before the PR, the behavior-parity reviewer reads the old version and the new version side by side. It includes new code that *replaces* old code, even when the old code is left untouched. It reports concrete inputs that now behave differently, and whether the PR said so. On a large PR it runs as several parallel shards, one per area.
 
